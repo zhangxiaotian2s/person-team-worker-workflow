@@ -1,10 +1,10 @@
-# 多人团队工作流（team-three-worker-workflow · ZCode 版）
+# 多人团队工作流（person-team-worker-workflow · ZCode 版）
 
 四个 ZCode 窗口各演一个角色（项目经理、项目主管、核心程序员、QA 测试专员）的分工开发 skill。ZCode 没有子代理机制，窗口之间靠用户贴指令串起来：项目经理准备开工条件、整理需求，项目主管评估与把关、直接给开发和 QA 下指令，核心程序员写代码，QA 按需测试。一道用户关卡控制方案与范围，主管窗口查完 QA 的结果直接收尾，推送前拿着最终任务简报再确认一次——用一套流程解决「AI 自己写、自己测、自己说完成了」缺少把关的问题。
 
 这个 skill 的一个核心目的是**通过合理分工控制成本、同时保证质量**：评估、把关这类重判断交给高能力模型，写代码、跑测试这类大工作量交给高性价比模型——token 不过度消耗，质量由独立把关兜底。
 
-> 本分支为 ZCode 四窗口版；Claude Code 单窗口子代理版在 `main` 分支。skill 名、目录名和仓库名沿用 `team-three-worker-workflow`，没有跟着角色数改，是为了不让已经安装的路径失效。
+> 本分支为 ZCode 四窗口版；Claude Code 单窗口子代理版在 `main` 分支。skill 名和目录名是 `person-team-worker-workflow`，中文名是「多人团队工作流」。2026-12-25 由 `team-three-worker-workflow` 更名；旧名作为旧说法仍能触发，已按旧名安装的需重新安装一次。
 
 ## 特性
 
@@ -69,7 +69,7 @@
 在经理窗口贴这一行开始（需求自己填）：
 
 ```text
-【多人团队工作流】加载 skill「team-three-worker-workflow」。本窗口扮演：项目经理｜节点: ⓪ 准备｜项目: <项目根目录>｜需求: <一两句话或原话>
+【多人团队工作流】加载 skill「person-team-worker-workflow」。本窗口扮演：项目经理｜节点: ⓪ 准备｜项目: <项目根目录>｜需求: <一两句话或原话>
 ```
 
 之后每个窗口做完都会给出下一行指令，上方一行标明贴到哪个窗口。一次交接贴两下：开发、QA 的结果贴回主管窗口，主管窗口的新指令贴到开发或 QA 窗口；主管窗口预先给好的 QA 指令，在开发结果干净时直接贴 QA 窗口，不用回主管窗口。常用字段：
@@ -104,10 +104,10 @@
 
 ```bash
 # 从仓库克隆本分支
-git clone -b zcode https://github.com/zhangxiaotian2s/team-three-worker-workflow.git ~/.zcode/skills/team-three-worker-workflow
+git clone -b zcode https://github.com/zhangxiaotian2s/person-team-worker-workflow.git ~/.zcode/skills/person-team-worker-workflow
 
 # 或手动复制
-cp -r team-three-worker-workflow ~/.zcode/skills/
+cp -r person-team-worker-workflow ~/.zcode/skills/
 ```
 
 ## 流程产物（文件位置）
@@ -177,7 +177,7 @@ openspec/changes/<change-id>/
 ## 目录结构
 
 ```text
-team-three-worker-workflow/
+person-team-worker-workflow/
 ├── SKILL.md                # 流程总纲、指令字段表、能力检查
 ├── README.md
 └── references/
