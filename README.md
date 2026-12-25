@@ -1,10 +1,10 @@
-# 多人团队工作流（team-three-worker-workflow）
+# 多人团队工作流（person-team-worker-workflow）
 
 在一个 Claude Code 窗口里跑完「项目经理 → 项目主管 → 核心程序员 → QA 测试专员」四角色分工开发的 skill。主窗口当项目经理，负责同步代码、准备环境、整编需求和派发转交；项目主管、开发和测试都是独立子代理。一道用户关卡控制方案和范围，推送前拿着最终任务简报再确认一次——用一套流程解决「AI 自己写、自己测、自己说完成了」缺少把关的问题。
 
 这个 skill 的一个核心目的是**通过合理分工控制成本、同时保证质量**：评估、把关这类重判断交给项目主管子代理（高能力模型，如 Opus），写代码、跑测试这类大工作量交给高性价比的 Sonnet 子代理，主窗口只做协调、用什么模型都行——token 不过度消耗，质量由独立把关兜底。
 
-> skill 名、目录名和仓库名沿用 `team-three-worker-workflow`，没有跟着角色数改，是为了不让已经安装的路径失效；中文名是「多人团队工作流」。
+> skill 名和目录名是 `person-team-worker-workflow`，中文名是「多人团队工作流」。2026-12-25 由 `team-three-worker-workflow` 更名；旧名作为旧说法仍能触发，已按旧名安装的需重新安装一次。
 
 ## 特性
 
@@ -68,18 +68,18 @@
 
 ```bash
 # 个人级：本机所有项目可用
-cp -r team-three-worker-workflow ~/.claude/skills/
+cp -r person-team-worker-workflow ~/.claude/skills/
 
-# 或从仓库克隆
-git clone https://github.com/zhangxiaotian2s/team-three-worker-workflow.git ~/.claude/skills/team-three-worker-workflow
+# 或从仓库克隆（GitHub 仓库目前还叫旧名，克隆到新名的目录下）
+git clone https://github.com/zhangxiaotian2s/team-three-worker-workflow.git ~/.claude/skills/person-team-worker-workflow
 ```
 
 | 位置 | 路径 | 生效范围 |
 |---|---|---|
-| 个人级 | `~/.claude/skills/team-three-worker-workflow/` | 本机所有项目的会话 |
-| 项目级 | `<项目>/.claude/skills/team-three-worker-workflow/` | 该仓库的会话 |
+| 个人级 | `~/.claude/skills/person-team-worker-workflow/` | 本机所有项目的会话 |
+| 项目级 | `<项目>/.claude/skills/person-team-worker-workflow/` | 该仓库的会话 |
 
-安装后重新进入会话即可加载，也可以直接输入 `/team-three-worker-workflow`。
+安装后重新进入会话即可加载，也可以直接输入 `/person-team-worker-workflow`。
 
 ## 使用方法
 
@@ -141,7 +141,7 @@ openspec/changes/<change-id>/
 ## 目录结构
 
 ```text
-team-three-worker-workflow/
+person-team-worker-workflow/
 ├── SKILL.md                # 流程总纲、依赖降级表、触发条件
 ├── README.md
 ├── references/
@@ -161,7 +161,7 @@ team-three-worker-workflow/
 python3 scripts/check-consistency.py
 
 # 顺带核对已安装的副本和仓库是否逐字节一致
-python3 scripts/check-consistency.py --installed ~/.claude/skills/team-three-worker-workflow
+python3 scripts/check-consistency.py --installed ~/.claude/skills/person-team-worker-workflow
 ```
 
 有问题时逐条列出，退出码为 1。它只查文件之间对不对得上，不验证角色在实际运行里是否照做——那要在真实项目里跑才知道。

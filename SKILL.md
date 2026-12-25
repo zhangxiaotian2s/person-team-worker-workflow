@@ -1,9 +1,9 @@
 ---
-name: team-three-worker-workflow
-description: 在一个 Claude Code 窗口里走多角色分工开发（项目经理、项目主管、核心程序员、QA 测试专员）时使用。用户说「多人团队工作流」「四角色工作流」「按多人团队流程走」「team-three-worker-workflow」，或旧说法「三角色工作流」「按三角色流程走」「让项目主管评估需求」，或要求评估立项、提测、QA 独立测一轮、收尾归档时加载。
+name: person-team-worker-workflow
+description: 在一个 Claude Code 窗口里走多角色分工开发（项目经理、项目主管、核心程序员、QA 测试专员）时使用。用户说「多人团队工作流」「四角色工作流」「按多人团队流程走」「person-team-worker-workflow」，或旧说法「三角色工作流」「按三角色流程走」「team-three-worker-workflow」「让项目主管评估需求」，或要求评估立项、提测、QA 独立测一轮、收尾归档时加载。
 ---
 
-# 多人团队工作流（team-three-worker-workflow）
+# 多人团队工作流（person-team-worker-workflow）
 
 在一个窗口里跑完四个角色。**主窗口是项目经理**：同步代码、准备环境、把需求整理成简报，然后派发子代理、转交结果、向用户提问，自己不读实现代码、不评估方案。**项目主管、核心程序员、QA 测试专员**都是子代理：主管评估需求、立项、处理交回、收尾；核心程序员写代码；QA 独立测试。子代理之间看不到彼此，做完把结果交回主窗口，由主窗口转交下一个角色。同一时间只有一个角色在干活。
 

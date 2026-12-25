@@ -8,7 +8,7 @@
 用法：
     python3 scripts/check-consistency.py
     python3 scripts/check-consistency.py <skill 目录>
-    python3 scripts/check-consistency.py --installed ~/.claude/skills/team-three-worker-workflow
+    python3 scripts/check-consistency.py --installed ~/.claude/skills/person-team-worker-workflow
 
 --installed 顺带比对已安装的副本和被检查的目录是否逐字节一致。
 发现问题时退出码为 1。
