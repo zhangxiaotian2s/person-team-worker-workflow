@@ -70,8 +70,8 @@
 # 个人级：本机所有项目可用
 cp -r person-team-worker-workflow ~/.claude/skills/
 
-# 或从仓库克隆（GitHub 仓库目前还叫旧名，克隆到新名的目录下）
-git clone https://github.com/zhangxiaotian2s/team-three-worker-workflow.git ~/.claude/skills/person-team-worker-workflow
+# 或从仓库克隆
+git clone https://github.com/zhangxiaotian2s/person-team-worker-workflow.git ~/.claude/skills/person-team-worker-workflow
 ```
 
 | 位置 | 路径 | 生效范围 |
