@@ -3,7 +3,8 @@
 
 只读，不改任何文件。查的是「各文件之间对不对得上」：
 引用的文件和章节存不存在、派发模板里的节点名和角色文件里的标题一不一样、
-交回格式里的状态和结论对方认不认、旧说法有没有残留。
+交回格式里的状态和结论对方认不认、做不做 QA 的说法各文件一不一致、
+旧说法有没有残留。
 
 用法：
     python3 scripts/check-consistency.py
@@ -23,6 +24,9 @@ ROLE_FILES = ["project-manager.md", "project-lead.md", "core-developer.md", "qa-
 SUBAGENT_FILES = ["project-lead.md", "core-developer.md", "qa-engineer.md"]
 # README 可以缺（已安装的副本里没有它），其余都必须有
 CHECKED_FILES = ["SKILL.md", "README.md"] + ["references/" + name for name in ROLE_FILES]
+# 做不做 QA 由用户在【关卡 1】定：这些文件都要写明两种选择，并且用同一个说法
+QA_CHOICE_FILES = ["SKILL.md", "README.md", "references/project-manager.md", "references/project-lead.md", "references/qa-engineer.md"]
+QA_CHOICE_PHRASES = ["用户选择做 QA", "用户选择不做 QA"]
 
 # (正则, 说明, 同一行里出现其中任意一种写法就放行)
 STALE_PATTERNS = [
@@ -31,6 +35,8 @@ STALE_PATTERNS = [
     (r"三个角色", "旧说法「三个角色」", []),
     (r"沿用主窗口", "旧说法「沿用主窗口的模型」", []),
     (r"关卡 2", "旧说法「关卡 2」（收尾不再单独确认，并进推送确认）", ["以前", "一度", "旧说法"]),
+    (r"判断要不要 QA", "旧说法「判断要不要 QA」（主管只给评估，做不做 QA 由用户在【关卡 1】定）", []),
+    (r"用户可以推翻你的判断", "旧说法「用户可以推翻你的判断」（现在是经理在【关卡 1】直接问用户）", []),
 ]
 
 
@@ -252,6 +258,19 @@ def check_models(texts):
     return problems
 
 
+def check_qa_choice(texts):
+    """做不做 QA 由用户在【关卡 1】定：各文件都要写明两种选择，且用同一个说法。"""
+    problems = []
+    for rel in QA_CHOICE_FILES:
+        text = texts[rel]
+        if text is None:
+            continue
+        for phrase in QA_CHOICE_PHRASES:
+            if phrase not in text:
+                problems.append((rel, "没有写明「%s」时怎么走" % phrase))
+    return problems
+
+
 def check_installed(root, installed):
     """已安装的副本和被检查的目录逐字节比对。"""
     if not installed.is_dir():
@@ -294,6 +313,7 @@ def main(argv):
     problems += check_vocabulary(texts)
     problems += check_stale_terms(texts)
     problems += check_models(texts)
+    problems += check_qa_choice(texts)
     if installed is not None:
         problems += check_installed(root, installed)
 
