@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 多人团队工作流"
+  short_description: "由经理和主管两个聊天协作，主管派发开发与独立 QA 子代理"
+  default_prompt: "使用 $person-team-worker-workflow 组织这项任务，从项目经理准备开始。"
